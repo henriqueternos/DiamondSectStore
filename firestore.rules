@@ -1,0 +1,139 @@
+rules_version = '2';
+
+// ============================================================================
+//  Diamond Sect — regras de segurança do Firestore
+//  Cole em: Firebase Console → Firestore Database → Regras → Publicar
+//  Princípio: tudo é NEGADO por padrão; abaixo só liberamos o mínimo necessário.
+// ============================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- quem é admin ----------
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid in ['hIJ279Of7WPlyir88U4ITpPpMxq1'];
+    }
+
+    // ---------- validações (impedem lixo e dados fora do formato, mesmo vindo do admin) ----------
+    function isStr(v, max) { return v is string && v.size() <= max; }
+
+    function validCategory(d) {
+      return d.keys().hasOnly(['name', 'slug', 'parentId', 'description', 'order', 'active', 'showOnHome', 'cardImage', 'hero'])
+        && isStr(d.name, 80) && d.name.size() > 0
+        && isStr(d.slug, 80)
+        && (d.parentId == null || isStr(d.parentId, 80))
+        && isStr(d.description, 600)
+        && d.order is number
+        && d.active is bool && d.showOnHome is bool
+        && isStr(d.cardImage, 2000)
+        && d.hero is map;
+    }
+
+    function validProduct(d) {
+      return d.keys().hasOnly(['name', 'slug', 'categoryId', 'price', 'oldPrice', 'stock', 'short', 'description',
+                               'images', 'sizes', 'specs', 'badge', 'featured', 'active', 'order', 'createdAt', 'updatedAt'])
+        && isStr(d.name, 120) && d.name.size() > 0
+        && isStr(d.slug, 120) && isStr(d.categoryId, 80)
+        && d.price is number && d.price >= 0 && d.price <= 10000000
+        && d.oldPrice is number && d.oldPrice >= 0
+        && d.stock is number && d.stock >= 0
+        && isStr(d.short, 300) && isStr(d.description, 5000) && isStr(d.badge, 40)
+        && d.images is list && d.images.size() <= 20
+        && d.sizes is list && d.sizes.size() <= 30
+        && d.specs is list && d.specs.size() <= 30
+        && d.featured is bool && d.active is bool;
+    }
+
+    function validPayment(d) {
+      return d.keys().hasOnly(['name', 'kind', 'symbol', 'network', 'address', 'memo', 'instructions', 'qrImage', 'active', 'order', 'discountPercent'])
+        && isStr(d.name, 80) && d.name.size() > 0
+        && d.kind in ['crypto', 'pix', 'outro']
+        && isStr(d.symbol, 12) && isStr(d.network, 60)
+        && isStr(d.address, 200) && isStr(d.memo, 80) && isStr(d.instructions, 800) && isStr(d.qrImage, 2000)
+        && d.active is bool
+        && d.order is number
+        && d.discountPercent is number && d.discountPercent >= 0 && d.discountPercent <= 50
+        && (d.active == false || d.address.size() >= 10);   // não pode ativar sem endereço
+    }
+
+    function signedIn() { return request.auth != null; }
+
+    function validCustomer(d) {
+      return d.keys().hasOnly(['name', 'whatsapp', 'address', 'updatedAt'])
+        && isStr(d.name, 120) && isStr(d.whatsapp, 30) && isStr(d.address, 400) && d.updatedAt is number;
+    }
+
+    function validCart(d) {
+      return d.keys().hasOnly(['items', 'updatedAt'])
+        && d.items is list && d.items.size() <= 50 && d.updatedAt is number;
+    }
+
+    function validOrder(o) {
+      return o.keys().hasOnly(['customer', 'items', 'total', 'status', 'createdAt', 'payment', 'uid'])
+        && (!('uid' in o) || (signedIn() && o.uid == request.auth.uid))   // pedido de conta só pode ser gravado no próprio uid
+        && o.status == 'novo'
+        && o.customer.keys().hasOnly(['name', 'whatsapp', 'notes'])
+        && isStr(o.customer.name, 120) && o.customer.name.size() > 1
+        && isStr(o.customer.whatsapp, 30) && o.customer.whatsapp.size() >= 10
+        && (!('notes' in o.customer) || isStr(o.customer.notes, 600))
+        && o.items is list && o.items.size() > 0 && o.items.size() <= 30
+        && o.total is number && o.total > 0 && o.total < 10000000
+        && o.createdAt is number
+        && (!('payment' in o) || (o.payment is map
+              && o.payment.keys().hasOnly(['id', 'label', 'network', 'discountPercent'])
+              && isStr(o.payment.id, 100) && isStr(o.payment.label, 160)));
+    }
+
+    // ---------- vitrine: todos leem; só o admin escreve (e só dados válidos) ----------
+    match /categories/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validCategory(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /products/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validProduct(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /paymentMethods/{id} {
+      allow read: if true;     // o cliente precisa ver o endereço na hora de pagar
+      allow create, update: if isAdmin() && validPayment(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.data.keys().size() <= 40;
+    }
+
+    // ---------- pedidos: o cliente só CRIA (validado); lê só os próprios; só o admin altera/exclui ----------
+    match /orders/{id} {
+      allow create: if validOrder(request.resource.data);
+      allow read: if isAdmin() || (signedIn() && resource.data.get('uid', null) == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- área do cliente: cada um acessa só o que é seu (o admin pode ler o perfil) ----------
+    match /customers/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid && validCustomer(request.resource.data);
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+    match /carts/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && validCart(request.resource.data);
+    }
+
+    // ---------- histórico de ações: só o admin cria/lê; ninguém edita nem apaga ----------
+    match /auditLog/{id} {
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'action', 'col', 'docId', 'summary', 'at'])
+        && request.resource.data.uid == request.auth.uid;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // ---------- qualquer outra coisa: negado ----------
+    match /{document=**} { allow read, write: if false; }
+  }
+}

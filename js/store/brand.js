@@ -1,0 +1,2 @@
+/* Marca: losango com asas (traço dourado). Troque pela logo real em Admin → Configurações. */
+export const MARK_SVG = `<svg viewBox="0 0 120 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M42 8h36l16 18-34 40L26 26z"/><path d="M26 26h68M42 8l8 18 10 40M78 8l-8 18-10 40M50 26h20"/><path d="M56 58C40 42 20 40 6 46c18 14 36 16 50 12zM64 58c16-16 36-18 50-12-18 14-36 16-50 12z"/><path d="M60 64l-8 18 8 20 8-20z"/></svg>`;

@@ -1,0 +1,736 @@
+{
+ "categories": {
+  "ternos": {
+   "name": "Ternos",
+   "slug": "ternos",
+   "parentId": null,
+   "description": "Alfaiataria para casamentos, formaturas e todas as ocasiões em que você quer ser lembrado.",
+   "order": 1,
+   "active": true,
+   "showOnHome": true,
+   "cardImage": "assets/demo/card-ternos.jpg",
+   "hero": {
+    "type": "image",
+    "url": "assets/demo/hero-ternos.jpg",
+    "title": "Ternos",
+    "subtitle": "Corte preciso, caimento limpo e tecidos escolhidos a dedo."
+   }
+  },
+  "joias-prata-925": {
+   "name": "Joias Prata 925",
+   "slug": "joias-prata-925",
+   "parentId": null,
+   "description": "Correntes e pulseiras em prata 925 legítima, com acabamento polido e fecho reforçado.",
+   "order": 2,
+   "active": true,
+   "showOnHome": true,
+   "cardImage": "assets/demo/joias/cuban-edge-925-1.jpg",
+   "hero": {
+    "type": "image",
+    "url": "assets/demo/joias/crucis-imperium-925-1.jpg",
+    "title": "Joias Prata 925",
+    "subtitle": "Peças masculinas para usar todo dia."
+   }
+  },
+  "correntes": {
+   "name": "Correntes",
+   "slug": "correntes",
+   "parentId": "joias-prata-925",
+   "description": "",
+   "order": 1,
+   "active": true,
+   "showOnHome": false,
+   "cardImage": "",
+   "hero": {
+    "type": "none"
+   }
+  },
+  "pulseiras": {
+   "name": "Pulseiras",
+   "slug": "pulseiras",
+   "parentId": "joias-prata-925",
+   "description": "",
+   "order": 2,
+   "active": true,
+   "showOnHome": false,
+   "cardImage": "",
+   "hero": {
+    "type": "none"
+   }
+  }
+ },
+ "products": {
+  "serpentine-slim-925": {
+   "name": "Serpentine Slim 925",
+   "slug": "serpentine-slim-925",
+   "categoryId": "correntes",
+   "price": 389.99,
+   "oldPrice": 0,
+   "stock": 50,
+   "short": "Corrente Serpentine Slim em prata 925, de visual minimalista e sofisticado.",
+   "description": "Elegância minimalista que nunca sai de moda. A Serpentine Slim 925 possui uma malha refinada em prata 925 que cria um brilho contínuo e sofisticado sobre a pele. Seu design slim transmite modernidade e discrição, sendo perfeita para composições elegantes ou para uso diário com estilo. Uma peça versátil que traduz o equilíbrio entre luxo, leveza e presença masculina.",
+   "images": [
+    "assets/demo/joias/serpentine-slim-925-1.jpg",
+    "assets/demo/joias/serpentine-slim-925-2.jpg",
+    "assets/demo/joias/serpentine-slim-925-3.jpg"
+   ],
+   "sizes": [],
+   "specs": [
+    {
+     "k": "Material",
+     "v": "Prata 925"
+    },
+    {
+     "k": "Estilo",
+     "v": "Serpentine Slim"
+    },
+    {
+     "k": "Acabamento",
+     "v": "Polido de alto brilho"
+    },
+    {
+     "k": "Design",
+     "v": "Masculino minimalista"
+    },
+    {
+     "k": "Fecho",
+     "v": "Lagosta"
+    }
+   ],
+   "badge": "Mais vendido",
+   "featured": true,
+   "active": true,
+   "order": 1,
+   "createdAt": 1760000000001,
+   "updatedAt": 1760000000001
+  },
+  "cuban-edge-925": {
+   "name": "Cuban Edge 925",
+   "slug": "cuban-edge-925",
+   "categoryId": "correntes",
+   "price": 410.0,
+   "oldPrice": 0,
+   "stock": 50,
+   "short": "Corrente em prata 925 com malha cuban, visual marcante e acabamento premium.",
+   "description": "Imponente e atemporal, a Cuban Edge 925 é uma corrente que expressa força e personalidade. Seu design inspirado na clássica malha cubana apresenta elos bem definidos e acabamento polido, criando um visual marcante e sofisticado. Ideal para homens que valorizam presença, estilo e autenticidade, seja em ocasiões especiais ou no dia a dia.",
+   "images": [
+    "assets/demo/joias/cuban-edge-925-1.jpg",
+    "assets/demo/joias/cuban-edge-925-2.jpg",
+    "assets/demo/joias/cuban-edge-925-3.jpg"
+   ],
+   "sizes": [],
+   "specs": [
+    {
+     "k": "Material",
+     "v": "Prata 925"
+    },
+    {
+     "k": "Estilo",
+     "v": "Cuban Edge"
+    },
+    {
+     "k": "Acabamento",
+     "v": "Polido premium"
+    },
+    {
+     "k": "Design",
+     "v": "Masculino imponente"
+    },
+    {
+     "k": "Fecho",
+     "v": "Lagosta"
+    }
+   ],
+   "badge": "Produto premium",
+   "featured": true,
+   "active": true,
+   "order": 2,
+   "createdAt": 1760000000002,
+   "updatedAt": 1760000000002
+  },
+  "crucis-imperium-925": {
+   "name": "Crucis Imperium 925",
+   "slug": "crucis-imperium-925",
+   "categoryId": "correntes",
+   "price": 390.0,
+   "oldPrice": 0,
+   "stock": 15,
+   "short": "Corrente em prata 925 com pingente de cruz, unindo fé, classe e presença.",
+   "description": "Símbolo de fé, força e autoridade. A Crucis Imperium 925 combina a elegância da corrente em prata 925 com um pingente de cruz de design sofisticado e acabamento impecável. Uma peça que carrega significado e estilo, projetada para homens que desejam expressar confiança, espiritualidade e presença marcante. Perfeita para elevar qualquer composição com um toque de classe e identidade.",
+   "images": [
+    "assets/demo/joias/crucis-imperium-925-1.jpg",
+    "assets/demo/joias/crucis-imperium-925-2.jpg",
+    "assets/demo/joias/crucis-imperium-925-3.jpg"
+   ],
+   "sizes": [],
+   "specs": [
+    {
+     "k": "Material",
+     "v": "Prata 925"
+    },
+    {
+     "k": "Pingente",
+     "v": "Cruz minimalista"
+    },
+    {
+     "k": "Acabamento",
+     "v": "Polido premium"
+    },
+    {
+     "k": "Estilo",
+     "v": "Clássico masculino"
+    },
+    {
+     "k": "Fecho",
+     "v": "Lagosta"
+    }
+   ],
+   "badge": "Estoque baixo",
+   "featured": true,
+   "active": true,
+   "order": 3,
+   "createdAt": 1760000000003,
+   "updatedAt": 1760000000003
+  },
+  "silver-dominus-925": {
+   "name": "Silver Dominus 925",
+   "slug": "silver-dominus-925",
+   "categoryId": "pulseiras",
+   "price": 280.0,
+   "oldPrice": 0,
+   "stock": 30,
+   "short": "Pulseira em prata 925 estilo Cuban Link com acabamento polido espelhado.",
+   "description": "A Silver Dominus 925 representa força e sofisticação em um design clássico Cuban Link. Fabricada em prata 925 e finalizada com polimento de alto brilho, esta peça traduz presença e refinamento em qualquer composição. Seu visual robusto e elegante transforma a pulseira em um verdadeiro símbolo de personalidade, estilo e poder masculino.",
+   "images": [
+    "assets/demo/joias/silver-dominus-925-1.jpg",
+    "assets/demo/joias/silver-dominus-925-2.jpg",
+    "assets/demo/joias/silver-dominus-925-3.jpg"
+   ],
+   "sizes": [],
+   "specs": [
+    {
+     "k": "Material",
+     "v": "Prata 925"
+    },
+    {
+     "k": "Estilo",
+     "v": "Cuban Link"
+    },
+    {
+     "k": "Acabamento",
+     "v": "Polido espelhado"
+    },
+    {
+     "k": "Fecho",
+     "v": "Gaveta com trava de segurança"
+    },
+    {
+     "k": "Design",
+     "v": "Masculino premium"
+    }
+   ],
+   "badge": "",
+   "featured": true,
+   "active": true,
+   "order": 4,
+   "createdAt": 1760000000004,
+   "updatedAt": 1760000000004
+  },
+  "argentum-link-925": {
+   "name": "Argentum Link 925",
+   "slug": "argentum-link-925",
+   "categoryId": "pulseiras",
+   "price": 280.0,
+   "oldPrice": 0,
+   "stock": 30,
+   "short": "Pulseira masculina em prata 925 estilo grumet, com acabamento polido espelhado.",
+   "description": "A Argentum Link 925 representa a união entre tradição e elegância no universo das joias masculinas. Produzida em prata 925 legítima, sua malha grumet refinada proporciona brilho intenso e acabamento impecável, criando uma peça versátil que se adapta tanto a visuais clássicos quanto a composições modernas. Um acessório essencial para homens que valorizam presença, autenticidade e sofisticação.",
+   "images": [
+    "assets/demo/joias/argentum-link-925-1.jpg",
+    "assets/demo/joias/argentum-link-925-2.jpg",
+    "assets/demo/joias/argentum-link-925-3.jpg"
+   ],
+   "sizes": [],
+   "specs": [
+    {
+     "k": "Material",
+     "v": "Prata 925"
+    },
+    {
+     "k": "Estilo",
+     "v": "Grumet (Cuban Link fino)"
+    },
+    {
+     "k": "Espessura",
+     "v": "3 mm"
+    },
+    {
+     "k": "Comprimento",
+     "v": "19 cm"
+    },
+    {
+     "k": "Acabamento",
+     "v": "Polido espelhado"
+    },
+    {
+     "k": "Fecho",
+     "v": "Lagosta reforçado"
+    },
+    {
+     "k": "Design",
+     "v": "Masculino premium"
+    }
+   ],
+   "badge": "",
+   "featured": false,
+   "active": true,
+   "order": 5,
+   "createdAt": 1760000000005,
+   "updatedAt": 1760000000005
+  },
+  "terno-preto-classico": {
+   "name": "Terno Preto Clássico",
+   "slug": "terno-preto-classico",
+   "categoryId": "ternos",
+   "price": 1290.0,
+   "oldPrice": 0,
+   "stock": 7,
+   "short": "Terno preto clássico de alfaiataria premium para ocasiões marcantes.",
+   "description": "Elegância atemporal para ocasiões marcantes. O Terno Preto Clássico Diamond Sect apresenta corte refinado, caimento impecável e acabamento sofisticado, ideal para eventos formais, casamentos e ocasiões especiais.",
+   "images": [
+    "assets/demo/ternos/terno-preto-1.jpg",
+    "assets/demo/ternos/terno-preto-2.jpg",
+    "assets/demo/ternos/terno-preto-3.jpg"
+   ],
+   "sizes": [
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56"
+   ],
+   "specs": [
+    {
+     "k": "Cor",
+     "v": "Preto"
+    },
+    {
+     "k": "Corte",
+     "v": "Slim Fit"
+    },
+    {
+     "k": "Material",
+     "v": "Alfaiataria premium"
+    },
+    {
+     "k": "Peças",
+     "v": "Paletó + calça"
+    },
+    {
+     "k": "Estilo",
+     "v": "Social elegante"
+    }
+   ],
+   "badge": "",
+   "featured": true,
+   "active": true,
+   "order": 6,
+   "createdAt": 1760000000006,
+   "updatedAt": 1760000000006
+  },
+  "terno-cinza-elegante": {
+   "name": "Terno Cinza Elegante",
+   "slug": "terno-cinza-elegante",
+   "categoryId": "ternos",
+   "price": 1190.0,
+   "oldPrice": 0,
+   "stock": 7,
+   "short": "Terno cinza claro com visual moderno e sofisticado.",
+   "description": "O Terno Cinza Elegante traduz modernidade e sofisticação em um design refinado. Sua tonalidade cinza clara proporciona elegância contemporânea e versatilidade para eventos formais e celebrações.",
+   "images": [
+    "assets/demo/ternos/terno-cinza-1.jpg",
+    "assets/demo/ternos/terno-cinza-2.jpg",
+    "assets/demo/ternos/terno-cinza-3.jpg"
+   ],
+   "sizes": [
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56"
+   ],
+   "specs": [
+    {
+     "k": "Cor",
+     "v": "Cinza claro"
+    },
+    {
+     "k": "Corte",
+     "v": "Slim Fit"
+    },
+    {
+     "k": "Material",
+     "v": "Alfaiataria premium"
+    },
+    {
+     "k": "Peças",
+     "v": "Paletó + colete + calça"
+    },
+    {
+     "k": "Estilo",
+     "v": "Social premium"
+    }
+   ],
+   "badge": "",
+   "featured": true,
+   "active": true,
+   "order": 7,
+   "createdAt": 1760000000007,
+   "updatedAt": 1760000000007
+  },
+  "terno-areia-premium": {
+   "name": "Terno Areia Premium",
+   "slug": "terno-areia-premium",
+   "categoryId": "ternos",
+   "price": 1390.0,
+   "oldPrice": 0,
+   "stock": 7,
+   "short": "Terno areia sofisticado com presença leve e acabamento premium.",
+   "description": "O Terno Areia Premium representa elegância contemporânea com um toque de exclusividade. Seu tom areia cria um visual sofisticado e diferenciado, ideal para eventos de alto padrão e composições marcantes.",
+   "images": [
+    "assets/demo/ternos/terno-bege-1.jpg",
+    "assets/demo/ternos/terno-bege-2.jpg",
+    "assets/demo/ternos/terno-bege-3.jpg"
+   ],
+   "sizes": [
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56"
+   ],
+   "specs": [
+    {
+     "k": "Cor",
+     "v": "Areia"
+    },
+    {
+     "k": "Corte",
+     "v": "Slim Fit"
+    },
+    {
+     "k": "Material",
+     "v": "Alfaiataria premium"
+    },
+    {
+     "k": "Peças",
+     "v": "Paletó + colete + calça"
+    },
+    {
+     "k": "Estilo",
+     "v": "Social premium"
+    }
+   ],
+   "badge": "",
+   "featured": true,
+   "active": true,
+   "order": 8,
+   "createdAt": 1760000000008,
+   "updatedAt": 1760000000008
+  },
+  "terno-azul-marinho-classico": {
+   "name": "Terno Azul Marinho Clássico",
+   "slug": "terno-azul-marinho-classico",
+   "categoryId": "ternos",
+   "price": 1390.0,
+   "oldPrice": 0,
+   "stock": 7,
+   "short": "Terno azul marinho com caimento refinado e elegância atemporal.",
+   "description": "O Terno Azul Marinho Clássico combina elegância moderna e estilo refinado. Seu tom profundo transmite confiança e distinção, sendo uma escolha perfeita para eventos sofisticados e ocasiões especiais.",
+   "images": [
+    "assets/demo/ternos/terno-azul-marinho-1.jpg",
+    "assets/demo/ternos/terno-azul-marinho-2.jpg",
+    "assets/demo/ternos/terno-azul-marinho-3.jpg"
+   ],
+   "sizes": [
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56"
+   ],
+   "specs": [
+    {
+     "k": "Cor",
+     "v": "Azul marinho"
+    },
+    {
+     "k": "Corte",
+     "v": "Slim Fit"
+    },
+    {
+     "k": "Material",
+     "v": "Alfaiataria premium"
+    },
+    {
+     "k": "Peças",
+     "v": "Paletó + colete + calça"
+    },
+    {
+     "k": "Estilo",
+     "v": "Social premium"
+    }
+   ],
+   "badge": "",
+   "featured": true,
+   "active": true,
+   "order": 9,
+   "createdAt": 1760000000009,
+   "updatedAt": 1760000000009
+  },
+  "terno-caqui-premium": {
+   "name": "Terno Cáqui Premium",
+   "slug": "terno-caqui-premium",
+   "categoryId": "ternos",
+   "price": 1350.0,
+   "oldPrice": 0,
+   "stock": 7,
+   "short": "Terno cáqui moderno com elegância discreta e presença marcante.",
+   "description": "O Terno Cáqui Premium oferece um equilíbrio perfeito entre estilo moderno e sofisticação. Sua tonalidade cáqui transmite elegância discreta e presença marcante, ideal para homens que querem fugir do óbvio com classe.",
+   "images": [
+    "assets/demo/ternos/terno-caqui-1.jpg",
+    "assets/demo/ternos/terno-caqui-2.jpg",
+    "assets/demo/ternos/terno-caqui-3.jpg"
+   ],
+   "sizes": [
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56"
+   ],
+   "specs": [
+    {
+     "k": "Cor",
+     "v": "Cáqui"
+    },
+    {
+     "k": "Corte",
+     "v": "Slim Fit"
+    },
+    {
+     "k": "Material",
+     "v": "Alfaiataria premium"
+    },
+    {
+     "k": "Peças",
+     "v": "Paletó + colete + calça"
+    },
+    {
+     "k": "Estilo",
+     "v": "Social premium"
+    }
+   ],
+   "badge": "",
+   "featured": false,
+   "active": true,
+   "order": 10,
+   "createdAt": 1760000000010,
+   "updatedAt": 1760000000010
+  },
+  "terno-azul-serenity": {
+   "name": "Terno Azul Serenity",
+   "slug": "terno-azul-serenity",
+   "categoryId": "ternos",
+   "price": 1390.0,
+   "oldPrice": 0,
+   "stock": 7,
+   "short": "Terno azul serenity de presença leve, sofisticada e exclusiva.",
+   "description": "O Terno Azul Serenity une leveza visual e sofisticação em uma peça criada para homens que desejam um visual moderno e marcante. Seu tom claro transmite exclusividade e elegância em ocasiões especiais.",
+   "images": [
+    "assets/demo/ternos/terno-serenity-1.jpg",
+    "assets/demo/ternos/terno-serenity-2.jpg",
+    "assets/demo/ternos/terno-serenity-3.jpg"
+   ],
+   "sizes": [
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56"
+   ],
+   "specs": [
+    {
+     "k": "Cor",
+     "v": "Azul serenity"
+    },
+    {
+     "k": "Corte",
+     "v": "Slim Fit"
+    },
+    {
+     "k": "Material",
+     "v": "Alfaiataria premium"
+    },
+    {
+     "k": "Peças",
+     "v": "Paletó + colete + calça"
+    },
+    {
+     "k": "Estilo",
+     "v": "Social premium"
+    }
+   ],
+   "badge": "",
+   "featured": false,
+   "active": true,
+   "order": 11,
+   "createdAt": 1760000000011,
+   "updatedAt": 1760000000011
+  }
+ },
+ "paymentMethods": {
+  "bitcoin-bitcoin": {
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "symbol": "BTC",
+   "network": "Bitcoin",
+   "address": "",
+   "memo": "",
+   "instructions": "Envie exatamente o valor do pedido e depois mande o comprovante (hash da transação) pelo WhatsApp.",
+   "qrImage": "",
+   "active": false,
+   "order": 1,
+   "discountPercent": 0
+  },
+  "ethereum-ethereum-erc-20": {
+   "name": "Ethereum",
+   "kind": "crypto",
+   "symbol": "ETH",
+   "network": "Ethereum (ERC-20)",
+   "address": "",
+   "memo": "",
+   "instructions": "Envie exatamente o valor do pedido e depois mande o comprovante (hash da transação) pelo WhatsApp.",
+   "qrImage": "",
+   "active": false,
+   "order": 2,
+   "discountPercent": 0
+  },
+  "usdt-tron-trc-20": {
+   "name": "USDT",
+   "kind": "crypto",
+   "symbol": "USDT",
+   "network": "Tron (TRC-20)",
+   "address": "",
+   "memo": "",
+   "instructions": "Envie exatamente o valor do pedido e depois mande o comprovante (hash da transação) pelo WhatsApp.",
+   "qrImage": "",
+   "active": false,
+   "order": 3,
+   "discountPercent": 0
+  },
+  "usdt-ethereum-erc-20": {
+   "name": "USDT",
+   "kind": "crypto",
+   "symbol": "USDT",
+   "network": "Ethereum (ERC-20)",
+   "address": "",
+   "memo": "",
+   "instructions": "Envie exatamente o valor do pedido e depois mande o comprovante (hash da transação) pelo WhatsApp.",
+   "qrImage": "",
+   "active": false,
+   "order": 4,
+   "discountPercent": 0
+  },
+  "usdc-ethereum-erc-20": {
+   "name": "USDC",
+   "kind": "crypto",
+   "symbol": "USDC",
+   "network": "Ethereum (ERC-20)",
+   "address": "",
+   "memo": "",
+   "instructions": "Envie exatamente o valor do pedido e depois mande o comprovante (hash da transação) pelo WhatsApp.",
+   "qrImage": "",
+   "active": false,
+   "order": 5,
+   "discountPercent": 0
+  },
+  "solana-solana": {
+   "name": "Solana",
+   "kind": "crypto",
+   "symbol": "SOL",
+   "network": "Solana",
+   "address": "",
+   "memo": "",
+   "instructions": "Envie exatamente o valor do pedido e depois mande o comprovante (hash da transação) pelo WhatsApp.",
+   "qrImage": "",
+   "active": false,
+   "order": 6,
+   "discountPercent": 0
+  },
+  "litecoin-litecoin": {
+   "name": "Litecoin",
+   "kind": "crypto",
+   "symbol": "LTC",
+   "network": "Litecoin",
+   "address": "",
+   "memo": "",
+   "instructions": "Envie exatamente o valor do pedido e depois mande o comprovante (hash da transação) pelo WhatsApp.",
+   "qrImage": "",
+   "active": false,
+   "order": 7,
+   "discountPercent": 0
+  },
+  "outra-criptomoeda": {
+   "name": "Outra criptomoeda",
+   "kind": "crypto",
+   "symbol": "",
+   "network": "",
+   "address": "",
+   "memo": "",
+   "instructions": "Envie exatamente o valor do pedido e depois mande o comprovante (hash da transação) pelo WhatsApp.",
+   "qrImage": "",
+   "active": false,
+   "order": 8,
+   "discountPercent": 0
+  }
+ },
+ "settings": {
+  "site": {
+   "brandName": "Diamond Sect",
+   "tagline": "Ternos e joias em prata 925",
+   "topbar": "Atendimento pelo WhatsApp · Envio para todo o Brasil",
+   "whatsapp": "",
+   "instagram": "",
+   "email": "",
+   "logoUrl": "",
+   "aboutTitle": "Presença começa nos detalhes",
+   "aboutText": "A Diamond Sect nasceu para vestir quem entende que um bom terno e uma boa joia dizem quem você é antes de qualquer palavra.\n\nTrabalhamos apenas com dois universos: ternos de alfaiataria e joias em prata 925 legítima. Poucos produtos, escolhidos com cuidado.\n\nTodos os pedidos são confirmados pelo WhatsApp, onde você tira dúvidas de medidas, prazo e pagamento direto com a gente.",
+   "heroSlides": [
+    {
+     "type": "image",
+     "url": "assets/demo/hero-home.jpg",
+     "title": "Diamond Sect",
+     "subtitle": "Ternos de alfaiataria e joias em prata 925.",
+     "ctaLabel": "Ver ternos",
+     "ctaLink": "#/c/ternos"
+    },
+    {
+     "type": "image",
+     "url": "assets/demo/joias/crucis-imperium-925-1.jpg",
+     "title": "Prata 925 que acompanha o terno",
+     "subtitle": "Correntes e pulseiras com acabamento polido.",
+     "ctaLabel": "Ver joias",
+     "ctaLink": "#/c/joias-prata-925"
+    }
+   ]
+  }
+ },
+ "orders": {}
+}
