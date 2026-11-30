@@ -1,6 +1,6 @@
 /* Animações de rolagem: revelação dos blocos, parallax, barra de progresso e cabeçalho que esconde.
  * Respeita "reduzir movimento" do sistema e o interruptor em Admin → Configurações → Aparência. */
-const SEL = ".section-head, .colecao, .card, .carimbo, .selo h2, .selo p, .cuidados li, .crumbs, .toolbar, .gallery-main, .pdp-info > *, .line, .summary, .prose p, .footer-grid > div, .empty > *";
+const SEL = ".section-head, .colecao, .card, .carimbo, .selo h2, .selo p, .cuidados li, .crumbs, .toolbar, .pg-stage, .pdp-info > *, .line, .summary, .prose p, .footer-grid > div, .empty > *";
 let io;
 let bound = false;
 

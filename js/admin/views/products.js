@@ -1,7 +1,7 @@
 import { Categories, Products } from "../../services/catalog.js";
 import { openModal, confirmBox, toast } from "../../core/ui.js";
 import { html, render, img, money, raw } from "../../core/utils.js";
-import { galleryField, val, checked } from "../forms.js";
+import { galleryField, videoListField, val, checked } from "../forms.js";
 
 const TERNO_SIZES = "46, 48, 50, 52, 54, 56, 58, 60";
 
@@ -39,7 +39,7 @@ export async function productsView() {
           <thead><tr><th></th><th>Produto</th><th>Categoria</th><th class="num">Preço</th><th class="num">Estoque</th><th>Status</th><th></th></tr></thead>
           <tbody>${rows.length ? rows.map((p) => html`<tr>
             <td>${p.images?.[0] ? html`<img class="thumb-s" src="${img(p.images[0], 120)}" alt="">` : html`<div class="thumb-s"></div>`}</td>
-            <td><b>${p.name}</b>${p.featured ? html` <span class="pill warn">Destaque</span>` : ""}<div class="sub">${p.badge || ""}</div></td>
+            <td><b>${p.name}</b>${p.featured ? html` <span class="pill warn">Destaque</span>` : ""}<div class="sub">${[p.badge, p.videos?.length ? `▶ ${p.videos.length} ${p.videos.length === 1 ? "vídeo" : "vídeos"}` : ""].filter(Boolean).join(" · ")}</div></td>
             <td>${label(p.categoryId)}</td><td class="num">${money(p.price)}</td>
             <td class="num">${p.stock <= 0 ? html`<span class="pill off">Esgotado</span>` : p.stock}</td>
             <td><span class="pill ${p.active === false ? "off" : "on"}">${p.active === false ? "Oculto" : "Visível"}</span></td>
@@ -54,6 +54,7 @@ export async function productsView() {
         const isEdit = !!prod && !asCopy;
         const p = prod || { active: true, stock: 1, images: [], specs: [], sizes: [] };
         const gal = galleryField({ images: p.images || [] });
+        const vids = videoListField({ videos: p.videos || [] });
         const specs = (p.specs?.length ? [...p.specs] : [{ k: "", v: "" }]);
 
         const m = openModal({
@@ -72,6 +73,7 @@ export async function productsView() {
               <div class="field"><label for="p-desc">Descrição</label><textarea class="textarea" id="p-desc" name="description">${p.description || ""}</textarea><span class="hint">Deixe uma linha em branco para separar parágrafos.</span></div>
             </div><div>
               <div class="field"><span class="lbl">Fotos</span><div data-slot="gallery"></div></div>
+              <div class="field"><span class="lbl">Vídeos (opcional)</span><div data-slot="videos"></div></div>
               <div class="field"><label for="p-sizes">Tamanhos disponíveis</label><input class="input" id="p-sizes" name="sizes" value="${(p.sizes || []).join(", ")}" placeholder="Ex.: 46, 48, 50 — vazio se não tiver">
                 <button type="button" class="link-btn" data-sizes style="text-align:left;color:var(--ouro)">Usar tamanhos de terno (${TERNO_SIZES})</button></div>
               <div class="field"><span class="lbl">Características</span><div id="specs"></div><button type="button" class="btn btn-sm" data-addspec>+ Adicionar característica</button><span class="hint">Ex.: Material → Prata 925 · Fecho → Lagosta · Cor → Preto</span></div>
@@ -82,6 +84,7 @@ export async function productsView() {
           </form>`,
         });
         m.q('[data-slot="gallery"]').replaceWith(gal.el);
+        m.q('[data-slot="videos"]').replaceWith(vids.el);
 
         const specBox = m.q("#specs");
         const drawSpecs = () => render(specBox, html`${specs.map((s, i) => html`<div class="spec-row"><input class="input" data-sk="${i}" value="${s.k}" placeholder="Nome" aria-label="Nome da característica"><input class="input" data-sv="${i}" value="${s.v}" placeholder="Valor" aria-label="Valor"><button type="button" class="btn btn-sm" data-rmspec="${i}" aria-label="Remover">×</button></div>`)}`);
@@ -100,12 +103,13 @@ export async function productsView() {
         m.q("#prod-form").addEventListener("submit", async (e) => {
           e.preventDefault();
           const f = e.target;
+          if (vids.busy()) return toast("Aguarde o envio do vídeo terminar.", "err");
           try {
             await Products.save({
               name: val(f, "name"), slug: p.slug, categoryId: val(f, "categoryId"),
               price: val(f, "price"), oldPrice: val(f, "oldPrice"), stock: val(f, "stock"),
               badge: val(f, "badge"), short: val(f, "short"), description: val(f, "description"),
-              images: gal.get(), sizes: val(f, "sizes").split(",").map((s) => s.trim()).filter(Boolean),
+              images: gal.get(), videos: vids.get(), sizes: val(f, "sizes").split(",").map((s) => s.trim()).filter(Boolean),
               specs, featured: checked(f, "featured"), active: checked(f, "active"),
               order: p.order, createdAt: asCopy ? undefined : p.createdAt,
             }, isEdit ? p.id : null);

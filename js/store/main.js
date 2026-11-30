@@ -11,6 +11,7 @@ import { cartView } from "./views/cart.js";
 import { searchView, aboutView, notFoundView } from "./views/pages.js";
 import { loginView, accountView } from "./views/account.js";
 import { Customer } from "./customer.js";
+import { initQuickView } from "./quickview.js";
 
 const outlet = $("#view");
 let brand = "Diamond Sect";
@@ -60,6 +61,7 @@ const router = createRouter({
     initScrollEffects();
     mountLayout({ site, tree });
     Customer.init();
+    initQuickView();
   } catch (e) {
     console.error(e);
     router.start();

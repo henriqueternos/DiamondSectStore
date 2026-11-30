@@ -32,7 +32,7 @@ service cloud.firestore {
 
     function validProduct(d) {
       return d.keys().hasOnly(['name', 'slug', 'categoryId', 'price', 'oldPrice', 'stock', 'short', 'description',
-                               'images', 'sizes', 'specs', 'badge', 'featured', 'active', 'order', 'createdAt', 'updatedAt'])
+                               'images', 'videos', 'sizes', 'specs', 'badge', 'featured', 'active', 'order', 'createdAt', 'updatedAt'])
         && isStr(d.name, 120) && d.name.size() > 0
         && isStr(d.slug, 120) && isStr(d.categoryId, 80)
         && d.price is number && d.price >= 0 && d.price <= 10000000
@@ -40,6 +40,7 @@ service cloud.firestore {
         && d.stock is number && d.stock >= 0
         && isStr(d.short, 300) && isStr(d.description, 5000) && isStr(d.badge, 40)
         && d.images is list && d.images.size() <= 20
+        && (!('videos' in d) || (d.videos is list && d.videos.size() <= 6))
         && d.sizes is list && d.sizes.size() <= 30
         && d.specs is list && d.specs.size() <= 30
         && d.featured is bool && d.active is bool;

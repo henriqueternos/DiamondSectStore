@@ -97,7 +97,7 @@ export const Products = {
       name: data.name.trim(), slug, categoryId: data.categoryId, price,
       oldPrice: num(data.oldPrice), stock: Math.max(0, Math.round(num(data.stock))),
       short: data.short?.trim() || "", description: data.description?.trim() || "",
-      images: (data.images || []).filter(Boolean), sizes: data.sizes || [],
+      images: (data.images || []).filter(Boolean), videos: (data.videos || []).filter(Boolean).slice(0, 6), sizes: data.sizes || [],
       specs: (data.specs || []).filter((s) => s.k?.trim() && s.v?.trim()),
       badge: data.badge?.trim() || "", featured: !!data.featured, active: data.active !== false,
       order: num(data.order, 999), createdAt: data.createdAt || Date.now(), updatedAt: Date.now(),
@@ -118,6 +118,7 @@ const SITE_DEFAULTS = {
   logoUrl: "", aboutTitle: "Sobre a Diamond Sect", aboutText: "", heroSlides: [],
   theme: { ...THEME_DEFAULTS },
   animations: true,
+  brandFilm: { enabled: false, url: "", poster: "", kicker: "Conheça a marca", title: "", text: "", ctaLabel: "Assistir ao filme", placement: "top", autoplay: true },
   sections: { collections: true, featured: true, seal: true },
   sealTitle: "Prata 925, de verdade",
   sealText: "O número 925 é o carimbo da prata de lei: a cada mil partes da peça, 925 são de prata pura. O restante é uma liga, geralmente de cobre, que dá a resistência necessária para o uso diário sem perder o brilho.",
@@ -126,7 +127,7 @@ const SITE_DEFAULTS = {
 export const Site = {
   get: () => cached("site", async () => {
     const d = (await repo.get("settings", "site")) || {};
-    return { ...SITE_DEFAULTS, ...d, theme: { ...THEME_DEFAULTS, ...(d.theme || {}) }, sections: { ...SITE_DEFAULTS.sections, ...(d.sections || {}) } };
+    return { ...SITE_DEFAULTS, ...d, theme: { ...THEME_DEFAULTS, ...(d.theme || {}) }, brandFilm: { ...SITE_DEFAULTS.brandFilm, ...(d.brandFilm || {}) }, sections: { ...SITE_DEFAULTS.sections, ...(d.sections || {}) } };
   }),
   async save(data) { await repo.save("settings", "site", data); bust("site"); },
 };

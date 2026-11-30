@@ -12,6 +12,7 @@ import { dashboardView } from "./views/dashboard.js";
 import { categoriesView } from "./views/categories.js";
 import { productsView } from "./views/products.js";
 import { bannersView } from "./views/banners.js";
+import { filmAdminView } from "./views/film.js";
 import { ordersView } from "./views/orders.js";
 import { settingsView } from "./views/settings.js";
 import { paymentsView } from "./views/payments.js";
@@ -23,13 +24,13 @@ let started = false;
 
 const NAV = [
   ["/", "Painel"], ["/categorias", "Categorias"], ["/produtos", "Produtos"],
-  ["/destaques", "Destaques da home"], ["/pedidos", "Pedidos"], ["/pagamentos", "Pagamentos"], ["/configuracoes", "Configurações"], ["/seguranca", "Segurança"],
+  ["/destaques", "Destaques da home"], ["/video-da-marca", "Vídeo da marca"], ["/pedidos", "Pedidos"], ["/pagamentos", "Pagamentos"], ["/configuracoes", "Configurações"], ["/seguranca", "Segurança"],
 ];
 
 const router = createRouter({
   routes: [
     ["/", dashboardView], ["/categorias", categoriesView], ["/produtos", productsView],
-    ["/destaques", bannersView], ["/pedidos", ordersView], ["/pagamentos", paymentsView], ["/configuracoes", settingsView], ["/seguranca", securityView],
+    ["/destaques", bannersView], ["/video-da-marca", filmAdminView], ["/pedidos", ordersView], ["/pagamentos", paymentsView], ["/configuracoes", settingsView], ["/seguranca", securityView],
   ],
   onRender(result, { path }) {
     const out = $("#outlet");

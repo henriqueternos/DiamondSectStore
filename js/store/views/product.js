@@ -1,8 +1,9 @@
 import { Site, Categories, Products } from "../../services/catalog.js";
 import { Cart } from "../../core/cart.js";
 import { toast } from "../../core/ui.js";
-import { html, img, money, raw } from "../../core/utils.js";
+import { html, money, raw } from "../../core/utils.js";
 import { productCard, priceTag, empty, waLink } from "../components.js";
+import { galleryView, initGallery, mediaItems } from "../gallery.js";
 
 export async function productView({ params }) {
   const [site, p, cats] = await Promise.all([Site.get(), Products.bySlug(params.slug), Categories.all()]);
@@ -12,7 +13,7 @@ export async function productView({ params }) {
   const parent = cat?.parentId ? cats.find((c) => c.id === cat.parentId) : null;
   const related = await Products.related(p, 4);
   const out = p.stock <= 0;
-  const images = p.images?.length ? p.images : [];
+  const items = mediaItems(p);
   const paragraphs = (p.description || "").split(/\n{2,}/).filter(Boolean);
 
   const view = html`
@@ -21,10 +22,7 @@ export async function productView({ params }) {
       <a href="#/">Início</a> / ${parent ? html`<a href="#/c/${parent.slug}">${parent.name}</a> / ` : ""}${cat ? html`<a href="#/c/${cat.slug}">${cat.name}</a> / ` : ""}${p.name}
     </nav>
     <div class="pdp">
-      <div>
-        <div class="gallery-main chanfro">${images[0] ? html`<img id="main-img" src="${img(images[0], 1100)}" alt="${p.name}" fetchpriority="high">` : ""}</div>
-        ${images.length > 1 ? html`<div class="thumbs">${images.map((u, i) => html`<button class="thumb" data-img="${u}" aria-current="${i === 0}" aria-label="Foto ${i + 1}"><img src="${img(u, 200)}" alt=""></button>`)}</div>` : ""}
-      </div>
+      ${galleryView(items, p.name)}
       <div class="pdp-info">
         <h1>${p.name}</h1>
         <div class="pdp-price">${priceTag(p)}</div>
@@ -49,10 +47,7 @@ export async function productView({ params }) {
     mount(root) {
       let size = "", qty = 1;
       const qtyEl = root.querySelector("#qty");
-      root.querySelectorAll(".thumb").forEach((t) => t.addEventListener("click", () => {
-        root.querySelector("#main-img").src = img(t.dataset.img, 1100);
-        root.querySelectorAll(".thumb").forEach((x) => x.setAttribute("aria-current", x === t ? "true" : "false"));
-      }));
+      initGallery(root, items, p.name);
       root.querySelectorAll(".size").forEach((b) => b.addEventListener("click", () => {
         size = b.dataset.size;
         root.querySelectorAll(".size").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));

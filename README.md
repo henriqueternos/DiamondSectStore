@@ -103,17 +103,18 @@ Painel → **Configurações → Aparência**: cores, ligar/desligar animações
 1. Entre em `/admin/` → **Configurações → Importar dados de exemplo** (opcional, para ver a loja preenchida).
 2. **Configurações**: informe o **WhatsApp da loja** (os pedidos chegam nele), Instagram, logo e texto do “Sobre”.
 3. **Categorias**: crie coleções e subcategorias. Cada uma pode ter imagem do cartão da home e **imagem ou vídeo** no topo da página.
-4. **Produtos**: fotos (a primeira é a capa), preço, estoque, tamanhos e características.
-5. **Destaques da home**: imagens ou vídeos do topo da página inicial; com mais de um, passam sozinhos.
-6. **Pedidos**: acompanhe e mude o status. O cliente finaliza pela sacola e o pedido segue para o seu WhatsApp.
+4. **Produtos**: fotos (a primeira é a capa), **vídeos** (envio direto ou link do Cloudinary), preço, estoque, tamanhos e características. Nas listas, cada card tem **Visualização rápida** (fotos e vídeos em tela cheia sem sair da página). Na página do produto, o cliente passa o mouse na foto para ver a **lupa**, clica para abrir em **tela cheia com zoom** e vê os vídeos na mesma galeria.
+5. **Vídeo da marca** (menu do painel): vídeo de apresentação no início da home. Toca mudo ao fundo e o cliente clica em “Assistir ao filme” para ver em tela cheia com som. Pode ficar no topo (no lugar dos destaques) ou logo abaixo deles.
+6. **Destaques da home**: imagens ou vídeos do topo da página inicial; com mais de um, passam sozinhos.
+7. **Pedidos**: acompanhe e mude o status. O cliente finaliza pela sacola e o pedido segue para o seu WhatsApp.
 
 ## Dados no Firestore
 
 | Coleção | Conteúdo |
 |---|---|
 | `categories` | `name, slug, parentId, description, order, active, showOnHome, cardImage, hero{type,url,title,subtitle}` |
-| `products` | `name, slug, categoryId, price, oldPrice, stock, short, description, images[], sizes[], specs[{k,v}], badge, featured, active` |
-| `settings/site` | marca, contatos, logo, texto do Sobre e `heroSlides[]` |
+| `products` | `name, slug, categoryId, price, oldPrice, stock, short, description, images[], videos[], sizes[], specs[{k,v}], badge, featured, active` |
+| `settings/site` | marca, contatos, logo, texto do Sobre, `heroSlides[]` e `brandFilm{enabled,url,poster,kicker,title,text,ctaLabel,placement,autoplay}` |
 | `orders` | `customer, items[], total, status, createdAt, payment, uid` |
 | `customers/{uid}` | perfil do cliente (nome, WhatsApp, endereço) — só o dono lê/escreve |
 | `carts/{uid}` | sacola salva do cliente — só o dono |
@@ -123,5 +124,6 @@ Painel → **Configurações → Aparência**: cores, ligar/desligar animações
 - **Pagamento e frete** são combinados pelo WhatsApp (não há gateway de pagamento).
 - O **estoque não baixa sozinho** com os pedidos; você ajusta no painel ao confirmar a venda.
 - **Apagar produto não apaga o arquivo** no Cloudinary (isso exige chave secreta, que não deve ficar no site). Limpe pela Media Library quando quiser.
+- Vídeos de produto: só funcionam enviados pelo painel (Cloudinary) ou com link `res.cloudinary.com`; YouTube/Vimeo são bloqueados pela política de segurança do site. Para o campo `videos` valer no Firestore, **publique de novo o `firestore.rules`**.
 - Vídeos: use arquivos curtos (até ~15 s) e leves. O plano gratuito do Cloudinary limita o tamanho do vídeo.
 - As rotas usam `#` para funcionar no GitHub Pages; por isso o Google indexa menos as páginas de produto do que um site com servidor.

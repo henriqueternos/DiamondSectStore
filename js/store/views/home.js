@@ -1,14 +1,17 @@
 import { Site, Categories, Products } from "../../services/catalog.js";
 import { html, media, img, raw, safeLink } from "../../core/utils.js";
 import { productCard } from "../components.js";
+import { filmView, initFilm, activeFilm } from "../film.js";
 
 export async function homeView() {
   const [site, tree, featured, allCats] = await Promise.all([Site.get(), Categories.tree(), Products.featured(8), Categories.all()]);
   const catName = new Map(allCats.map((c) => [c.id, c.name]));
   const slides = (site.heroSlides || []).filter((s) => s.url);
+  const film = activeFilm(site);
+  const filmTop = film && film.placement !== "below";
   const panels = tree.filter((c) => c.showOnHome && (c.cardImage || c.hero?.url));
 
-  const view = html`
+  const heroBlock = html`
     <section class="hero" aria-label="Destaques">
       ${slides.length ? slides.map((s, i) => html`
         <div class="hero-slide ${i === 0 ? "active" : ""}">
@@ -20,7 +23,11 @@ export async function homeView() {
           </div></div>
         </div>`) : html`<div class="hero-slide active"><div class="hero-copy"><div class="container"><h1>${site.brandName}</h1><p>${site.tagline}</p></div></div></div>`}
       ${slides.length > 1 ? html`<div class="hero-dots">${slides.map((_, i) => html`<button aria-label="Destaque ${i + 1}" aria-current="${i === 0}" data-slide="${i}"></button>`)}</div>` : ""}
-    </section>
+    </section>`;
+
+  const view = html`
+    ${filmTop ? filmView(film, site, { top: true }) : heroBlock}
+    ${film && !filmTop ? filmView(film, site, { top: false }) : ""}
 
     ${panels.length && site.sections.collections ? html`<section class="section"><div class="container">
       <div class="section-head"><h2>Escolha por onde começar</h2></div>
@@ -49,6 +56,7 @@ export async function homeView() {
     title: site.brandName,
     view,
     mount(root) {
+      initFilm(root, film);
       const slidesEl = [...root.querySelectorAll(".hero-slide")];
       const dots = [...root.querySelectorAll("[data-slide]")];
       if (slidesEl.length < 2) return;
